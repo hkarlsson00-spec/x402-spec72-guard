@@ -1,0 +1,38 @@
+# Dependabot version updates for x402-spec72-guard.
+# Prepared locally (offline staging, NOT applied).
+# Weekly npm updates (runtime + dev) and weekly GitHub Actions updates keep the
+# Scorecard Dependency-Update-Tool check passing and dependencies current.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Lima
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Lima
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions-all:
+        applies-to: version-updates
+        patterns:
+          - "*"

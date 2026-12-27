@@ -1,0 +1,63 @@
+# CI for x402-spec72-guard: typecheck, lint, format check and tests.
+# Prepared locally (offline staging, NOT applied).
+#
+# OpenSSF Scorecard notes:
+#   - top-level "permissions: read-all" gives the GITHUB_TOKEN read-only access (Token-Permissions check).
+#   - every action is pinned to a full 40-char commit SHA (Pinned-Dependencies check).
+#   - running on pull_request feeds the CI-Tests check once branch protection requires this job.
+# No secrets are used. One test sends an unpaid, read-only POST to https://spec72.dev/api/a2a/pay-guard
+# and only checks the HTTP 402 challenge.
+
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install exactly from lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint:check
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Test
+        run: npm test
