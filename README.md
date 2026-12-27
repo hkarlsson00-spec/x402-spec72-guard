@@ -1,5 +1,7 @@
 # x402 Spec72 Guard
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18898/badge)](https://www.bestpractices.dev/projects/18898)
+
 **Spec72 — Pay-per-call Security-as-a-Service for AI Agents.**
 
 A standalone TypeScript example that screens the payment an [x402](https://github.com/x402-foundation/x402) client is about to sign, using the client hook `onBeforePaymentCreation` and [Spec72 Pay Guard](https://spec72.dev/pay-guard/). If the check does not allow the payment, the hook returns `{ abort: true, reason }` and no payment payload is created.
