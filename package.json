@@ -1,0 +1,46 @@
+{
+  "name": "x402-spec72-guard",
+  "version": "0.1.0",
+  "description": "Pre-payment risk screening for x402 clients: a Spec72 Pay Guard hook for onBeforePaymentCreation.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hkarlsson00-spec/x402-spec72-guard.git"
+  },
+  "homepage": "https://spec72.dev/pay-guard/",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "tsx --test test/preflight.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts --fix",
+    "lint:check": "eslint . --ext .ts",
+    "format": "prettier -c .prettierrc --write \"src/**/*.ts\" \"test/**/*.ts\" \"*.json\"",
+    "format:check": "prettier -c .prettierrc --check \"src/**/*.ts\" \"test/**/*.ts\" \"*.json\""
+  },
+  "dependencies": {
+    "@x402/core": "2.35.0",
+    "@x402/evm": "2.35.0",
+    "@x402/fetch": "2.35.0",
+    "@x402/svm": "2.35.0",
+    "dotenv": "^16.4.7",
+    "viem": "^2.48.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.13.4",
+    "@typescript-eslint/eslint-plugin": "^8.29.1",
+    "@typescript-eslint/parser": "^8.29.1",
+    "eslint": "^9.24.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsdoc": "^50.6.9",
+    "eslint-plugin-prettier": "^5.2.6",
+    "prettier": "3.5.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.3"
+  }
+}
